@@ -83,6 +83,11 @@ GLOBAL_CAPS: dict[str, int] = {
     "command-pod": 1,
 }
 
+# Modules guaranteed on EVERY fit regardless of role.
+GLOBAL_MINIMUMS: dict[str, int] = {
+    "passive-gravity-scanner": 1,
+}
+
 # Modules a given role must never place (value forced to 0).
 ROLE_EXCLUDE: dict[str, set[str]] = {
     "combat": {"mini-printer", "material-processor"},
@@ -138,12 +143,15 @@ def values_for_role(
             continue
         is_gen = m.powergrid_output_mw > 0
         is_fill = fill_remaining and mid in FILL_PER_CELL
+        is_global_min = mid in GLOBAL_MINIMUMS
         if mid in profile and not is_gen:
             values[mid] = profile[mid]                       # role priority
         elif is_fill:
             values[mid] = FILL_PER_CELL[mid] * max(1, m.size)  # designated filler
         elif is_gen:
             values[mid] = 0.0                                # generator: fit minimum
+        elif is_global_min:
+            values[mid] = 0.5                                # always worth placing once
         elif fill_remaining:
             values[mid] = 0.0                                # exclude non-fillers
         else:
@@ -166,8 +174,10 @@ def optimize(
     for mid, gcap in GLOBAL_CAPS.items():
         caps[mid] = min(caps.get(mid, gcap), gcap)
 
-    # Per-role minimums guarantee essential utility modules appear in every fit.
-    minimums = ROLE_MINIMUMS.get(role, {})
+    # Merge role minimums with global minimums (take the higher of the two).
+    minimums = dict(ROLE_MINIMUMS.get(role, {}))
+    for mid, gmin in GLOBAL_MINIMUMS.items():
+        minimums[mid] = max(minimums.get(mid, 0), gmin)
 
     # Single global ILP: handles overlap, per-module caps, and powergrid exactly.
     total_value, placements = solve_ship(ship, modules, values, caps,
