@@ -119,6 +119,13 @@ h2:first-child { margin-top: 0; }
 .gridTooltip .tt-k { color: var(--muted); }
 .gridTooltip .tt-v { color: var(--text); font-weight: 600; white-space: nowrap; }
 
+/* ---- Ship statistics panel ---- */
+.shipStatsList { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+.statRow { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; line-height: 1.7; }
+.statK { color: var(--muted); }
+.statV { color: var(--text); font-weight: 600; white-space: nowrap; }
+.statSection { font-size: 10px; letter-spacing: 1px; color: var(--orange-dim); margin: 8px 0 3px; }
+
 /* ---- Module shape editor ---- */
 .modulesView { padding: 22px 28px; height: calc(100vh - 73px); overflow-y: auto; }
 .modIntro h2 { margin-top: 0; }

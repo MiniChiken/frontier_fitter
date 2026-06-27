@@ -384,7 +384,6 @@ function drawShip(fit) {
 
   SHIP.parts.forEach(part => {
     const pos = PARTPOS[part.id];
-    // part label
     ctx.fillStyle = "#9b8a82";
     ctx.font = "10px Segoe UI";
     ctx.fillText(part.name.toUpperCase(), pos.x, pos.y - 6);
@@ -398,8 +397,6 @@ function drawShip(fit) {
         if (mod) {
           ctx.fillStyle = COLORS[mod] || "#888";
           ctx.fillRect(x, y, CELL, CELL);
-          ctx.strokeStyle = "rgba(0,0,0,.35)";
-          ctx.strokeRect(x + .5, y + .5, CELL - 1, CELL - 1);
         } else {
           ctx.fillStyle = "#1d1413";
           ctx.fillRect(x, y, CELL, CELL);
@@ -409,6 +406,40 @@ function drawShip(fit) {
       }
     });
   });
+
+  // Draw perimeter outline around each placement so same-color stacked modules
+  // are visually distinct — interior edges (shared between cells of the same
+  // module) are skipped; only the boundary edges get the bright stroke.
+  if (fit) {
+    ctx.lineWidth = 1.5;
+    fit.placements.forEach(p => {
+      const pos = PARTPOS[p.part_id];
+      const cellSet = new Set(p.cells.map(([r, c]) => `${r},${c}`));
+      const base = COLORS[p.module_id] || "#888";
+      // Bright outline: blend module color toward white for contrast
+      ctx.strokeStyle = blendToWhite(base, 0.55);
+      ctx.beginPath();
+      p.cells.forEach(([r, c]) => {
+        const x = pos.x + c * (CELL + GAP);
+        const y = pos.y + r * (CELL + GAP);
+        if (!cellSet.has(`${r - 1},${c}`)) { ctx.moveTo(x, y);        ctx.lineTo(x + CELL, y); }
+        if (!cellSet.has(`${r + 1},${c}`)) { ctx.moveTo(x, y + CELL); ctx.lineTo(x + CELL, y + CELL); }
+        if (!cellSet.has(`${r},${c - 1}`)) { ctx.moveTo(x, y);        ctx.lineTo(x, y + CELL); }
+        if (!cellSet.has(`${r},${c + 1}`)) { ctx.moveTo(x + CELL, y); ctx.lineTo(x + CELL, y + CELL); }
+      });
+      ctx.stroke();
+    });
+    ctx.lineWidth = 1;
+  }
+}
+
+// Blend a hex color toward white by `t` (0=original, 1=white).
+function blendToWhite(hex, t) {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  const mix = v => Math.round(v + (255 - v) * t).toString(16).padStart(2, "0");
+  return `#${mix(r)}${mix(g)}${mix(b)}`;
 }
 
 async function runOptimize() {
@@ -425,6 +456,7 @@ async function runOptimize() {
     drawShip(res);
     updateMeters(res);
     updateLegend(res);
+    renderShipStats(res.module_counts);
     status.textContent = `Solved in ${Math.round(performance.now() - t)} ms · ${res.placements.length} modules placed`;
   } catch (e) {
     status.textContent = "Error: " + e.message;
@@ -442,6 +474,81 @@ function updateMeters(res) {
     `${res.powergrid_used} consumed · ${res.powergrid_total} generated MW`;
   document.getElementById("spText").textContent =
     `${res.cells_used} / ${res.cells_total} cells (${Math.round(spPct)}%)`;
+}
+
+function computeShipStats(moduleCounts) {
+  const s = { cargo_m3: 0, fuel_m3: 0, hull_rep_hp_s: 0,
+               capacitor_gj: 0, cap_recharge_gj_s: 0,
+               leap_count: 0, prop_count: 0, weapon_count: 0,
+               scanner_count: 0, command_pod: 0 };
+  for (const [mid, count] of Object.entries(moduleCounts)) {
+    const m = MODULES[mid]; if (!m) continue;
+    const ms = m.stats || {};
+    if (ms.cargo_bonus_m3)    s.cargo_m3          += ms.cargo_bonus_m3    * count;
+    if (ms.fuel_capacity_m3)  s.fuel_m3            += ms.fuel_capacity_m3  * count;
+    if (ms.hull_rep_per_s)    s.hull_rep_hp_s      += ms.hull_rep_per_s    * count;
+    if (ms.capacitor_gj)      s.capacitor_gj       += ms.capacitor_gj      * count;
+    if (ms.cap_recharge_gj_s) s.cap_recharge_gj_s  += ms.cap_recharge_gj_s * count;
+    if (mid === "leap")                    s.leap_count    += count;
+    if (mid === "propulsion-engine")       s.prop_count    += count;
+    if (mid === "weapon-receiver")         s.weapon_count  += count;
+    if (mid === "passive-gravity-scanner") s.scanner_count += count;
+    if (mid === "command-pod")             s.command_pod   += count;
+  }
+  return s;
+}
+
+function renderShipStats(counts) {
+  const el = document.getElementById("shipStats");
+  const s = computeShipStats(counts);
+  const rows = [];
+
+  // Storage
+  if (s.cargo_m3 || s.fuel_m3) {
+    rows.push(['<div class="statSection">STORAGE</div>', ""]);
+    if (s.cargo_m3)  rows.push(["Cargo",     `${s.cargo_m3.toLocaleString()} m³`]);
+    if (s.fuel_m3)   rows.push(["Fuel Bay",  `${s.fuel_m3.toLocaleString()} m³`]);
+  }
+
+  // Engineering
+  if (s.hull_rep_hp_s || s.capacitor_gj) {
+    rows.push(['<div class="statSection">ENGINEERING</div>', ""]);
+    if (s.hull_rep_hp_s)    rows.push(["Hull Repair",    `${s.hull_rep_hp_s.toFixed(1)} HP/s`]);
+    if (s.capacitor_gj)     rows.push(["Capacitor",      `${s.capacitor_gj} GJ`]);
+    if (s.cap_recharge_gj_s) rows.push(["Cap Recharge", `${s.cap_recharge_gj_s.toFixed(1)} GJ/s`]);
+  }
+
+  // Propulsion
+  if (s.prop_count || s.leap_count) {
+    rows.push(['<div class="statSection">PROPULSION</div>', ""]);
+    if (s.prop_count) {
+      const warpPct = Math.round(Math.pow(1 - 0.55, s.prop_count) * 100);
+      const propM = MODULES["propulsion-engine"];
+      const thrusters = s.prop_count * ((propM?.unlocks_children?.[0]?.count) || 0);
+      rows.push(["Prop Engines",    `${s.prop_count}`]);
+      rows.push(["Warp Fuel",       `${warpPct}% of base`]);
+      if (thrusters) rows.push(["Ext. Thrusters", `${thrusters}`]);
+    }
+    if (s.leap_count) rows.push(["Leap Drives", `${s.leap_count} × 40 GJ / 10s`]);
+  }
+
+  // Weapons
+  if (s.weapon_count) {
+    rows.push(['<div class="statSection">WEAPONS</div>', ""]);
+    rows.push(["Cutting Lasers", `${s.weapon_count}`]);
+  }
+
+  // Systems (capability modules — no numeric stats, presence matters)
+  if (s.scanner_count || s.command_pod) {
+    rows.push(['<div class="statSection">SYSTEMS</div>', ""]);
+    if (s.command_pod)   rows.push(["Command Pod",      "fitted"]);
+    if (s.scanner_count) rows.push(["Gravity Scanner",  "abilities enabled"]);
+  }
+
+  if (!rows.length) { el.innerHTML = '<div class="empty">No stats available.</div>'; return; }
+  el.innerHTML = rows.map(([k, v]) =>
+    v === "" ? k : `<div class="statRow"><span class="statK">${k}</span><span class="statV">${v}</span></div>`
+  ).join("");
 }
 
 function updateLegend(res) {
