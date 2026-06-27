@@ -1,0 +1,209 @@
+{
+  "$comment": "Part grids auto-extracted at 14px pitch with per-part gridline phase alignment; cell presence from filled silhouette (captures full_grid.png, overlay _overlay3.png). ~478 cells. Verify against game; edge cells may be +/-1.",
+  "ships": [
+    {
+      "id": "creation-39-tm81",
+      "name": "Creation #39-TM81",
+      "powergrid_total_mw": 15.0,
+      "structure": {
+        "volume_m3": 1000,
+        "mass_kg": 22592440,
+        "hp": 2100,
+        "inventory_m3": 504,
+        "conductance_k": 0.6,
+        "specific_heat_c": 2.5
+      },
+      "propulsion": {
+        "inertia_modifier": 0.2,
+        "max_velocity_ms": 3364.42,
+        "warp_speed_c": 0
+      },
+      "fuel_energy": {
+        "fuel_tank_units": 5000,
+        "fuel_rate_per_min": 42,
+        "fuel_impulse_pct": 8,
+        "cap_recharge_gj_s": 4.8,
+        "capacitor_gj": 400.0
+      },
+      "parts": [
+        {
+          "id": "nose",
+          "name": "Nose",
+          "accepts_categories": [
+            "any"
+          ],
+          "grid": [
+            "######",
+            "######",
+            "######",
+            "######",
+            "######",
+            "######",
+            "######",
+            "#....#",
+            "#....#",
+            "#....#"
+          ]
+        },
+        {
+          "id": "left-top",
+          "name": "Left Top",
+          "accepts_categories": [
+            "any"
+          ],
+          "grid": [
+            ".#.",
+            ".#.",
+            "##.",
+            "##.",
+            "##.",
+            "###",
+            "###",
+            "###",
+            "###",
+            "###",
+            "###",
+            "###",
+            "###"
+          ]
+        },
+        {
+          "id": "right-top",
+          "name": "Right Top",
+          "accepts_categories": [
+            "any"
+          ],
+          "grid": [
+            ".#.",
+            ".#.",
+            ".##",
+            ".##",
+            ".##",
+            "###",
+            "###",
+            "###",
+            "###",
+            "###",
+            "###",
+            "###",
+            "###"
+          ]
+        },
+        {
+          "id": "left-wing",
+          "name": "Left Wing",
+          "accepts_categories": [
+            "any"
+          ],
+          "grid": [
+            "..........###...",
+            ".........####...",
+            "...##########...",
+            ".#############..",
+            "################",
+            ".###############",
+            "..#######..##...",
+            "....####........"
+          ]
+        },
+        {
+          "id": "core",
+          "name": "Core",
+          "accepts_categories": [
+            "any"
+          ],
+          "grid": [
+            "..####..",
+            ".######.",
+            ".######.",
+            ".######.",
+            "########",
+            "########",
+            "########",
+            "########",
+            "########",
+            ".######.",
+            "..####..",
+            "...##..."
+          ]
+        },
+        {
+          "id": "right-wing",
+          "name": "Right Wing",
+          "accepts_categories": [
+            "any"
+          ],
+          "grid": [
+            "...###..........",
+            "...####.........",
+            "...##########...",
+            "..#############.",
+            "################",
+            "###############.",
+            "...##..#######..",
+            "........####...."
+          ]
+        },
+        {
+          "id": "left-flap",
+          "name": "Left Flap",
+          "accepts_categories": [
+            "any"
+          ],
+          "grid": [
+            "..##..",
+            ".#####",
+            ".#####",
+            "######",
+            "######",
+            "######",
+            "######",
+            ".#####",
+            ".#####",
+            "..####",
+            "..###."
+          ]
+        },
+        {
+          "id": "center-bottom",
+          "name": "Center Bottom",
+          "accepts_categories": [
+            "any"
+          ],
+          "grid": [
+            "..##..",
+            ".####.",
+            "######",
+            "######",
+            "######",
+            "######",
+            "..##..",
+            "..##..",
+            "..##..",
+            "..##.."
+          ]
+        },
+        {
+          "id": "right-flap",
+          "name": "Right Flap",
+          "accepts_categories": [
+            "any"
+          ],
+          "grid": [
+            "..##..",
+            "#####.",
+            "#####.",
+            "######",
+            "######",
+            "######",
+            "######",
+            "#####.",
+            "#####.",
+            "####..",
+            ".###.."
+          ]
+        }
+      ]
+    }
+  ]
+}

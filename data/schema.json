@@ -1,0 +1,88 @@
+{
+  "$comment": "EVE Frontier Cycle 6 fitting data schema. This file documents the shape of ships.json and modules.json. The optimizer reads these. Edit freely as we learn the real numbers.",
+
+  "ship_example": {
+    "id": "creation-39-tm81",
+    "name": "Creation #39-TM81",
+    "powergrid_total_mw": 15.0,
+    "structure": {
+      "volume_m3": 1000,
+      "mass_kg": 22592440,
+      "hp": 2100,
+      "inventory_m3": 504,
+      "conductance_k": 0.6,
+      "specific_heat_c": 2.5
+    },
+    "propulsion": {
+      "inertia_modifier": 0.2,
+      "max_velocity_ms": 3364.42,
+      "warp_speed_c": 0
+    },
+    "fuel_energy": {
+      "fuel_tank_units": 5000,
+      "fuel_rate_per_min": 42,
+      "fuel_impulse_pct": 8,
+      "cap_recharge_gj_s": 4.8,
+      "capacitor_gj": 400.0
+    },
+    "$comment_parts": "Each ship part is one of the irregular Tetris boards in the fitting screen. 'grid' is a list of strings; '.' = empty/illegal cell, '#' = a fittable cell. Width = length of each row, height = number of rows. We trace these from screenshots.",
+    "parts": [
+      {
+        "id": "nose",
+        "name": "Nose",
+        "accepts_categories": ["any"],
+        "grid": [
+          "##",
+          "##",
+          "##",
+          "##"
+        ]
+      },
+      {
+        "id": "core",
+        "name": "Core",
+        "accepts_categories": ["any"],
+        "grid": [
+          ".##.",
+          "####",
+          "####",
+          ".##."
+        ]
+      }
+    ]
+  },
+
+  "module_example": {
+    "id": "propulsion-engine-t1",
+    "name": "Propulsion Engine",
+    "category": "Propulsion",
+    "$comment_shape": "Polyomino occupying grid cells, anchored at top-left (0,0). Cells are [row, col]. rotations_allowed=true lets the optimizer rotate it 90/180/270.",
+    "shape": [[0, 0], [1, 0], [1, 1], [2, 0]],
+    "rotations_allowed": true,
+    "powergrid_usage_mw": 0.1,
+    "is_parent": true,
+    "parent_id": null,
+    "$comment_children": "Children are free (no grid space, no powergrid). They define how many child modules this parent unlocks, and the child stats.",
+    "unlocks_children": [
+      { "child_id": "external-thruster", "count": 6 }
+    ],
+    "stats": {
+      "velocity_bonus_pct": 0,
+      "dps": 0,
+      "mining_yield": 0,
+      "ehp_bonus": 0
+    }
+  },
+
+  "child_module_example": {
+    "id": "external-thruster",
+    "name": "External Thruster",
+    "category": "Propulsion",
+    "is_child": true,
+    "powergrid_usage_mw": 0,
+    "occupies_grid": false,
+    "stats": {
+      "velocity_bonus_pct": 0
+    }
+  }
+}

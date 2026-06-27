@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVE Frontier — Fitting Optimizer</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <header>
+    <div class="title">
+      <span class="kicker">EVE FRONTIER</span>
+      <h1 id="shipName">—</h1>
+    </div>
+    <nav class="viewnav">
+      <button class="navBtn active" data-view="fit">OPTIMIZER</button>
+      <button class="navBtn" data-view="modules">MODULE SHAPES</button>
+      <button class="navBtn" data-view="grids">SHIP GRID</button>
+    </nav>
+    <div class="meters">
+      <div class="meter">
+        <label>POWERGRID (consumed / generated)</label>
+        <div class="bar"><div id="pgFill" class="fill"></div></div>
+        <span id="pgText">0 / 0 MW</span>
+      </div>
+      <div class="meter">
+        <label>SPACE</label>
+        <div class="bar"><div id="spFill" class="fill space"></div></div>
+        <span id="spText">0 / 0 cells</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="fitView">
+    <aside class="controls">
+      <h2>ROLE</h2>
+      <div id="roles" class="roles"></div>
+
+      <h2>MODULE CAPS</h2>
+      <p class="hint">Max of each module the optimizer may place. Blank = unlimited (bounded by powergrid).</p>
+      <div id="caps" class="caps"></div>
+
+      <label class="fillToggle">
+        <input type="checkbox" id="fillRemaining" checked>
+        <span>Fill remaining space with cargo, fuel &amp; capacitors</span>
+      </label>
+
+      <button id="optimizeBtn">OPTIMIZE FIT</button>
+      <div id="status" class="status"></div>
+    </aside>
+
+    <section class="stage">
+      <canvas id="grid" width="900" height="760"></canvas>
+    </section>
+
+    <aside class="legend">
+      <h2>FITTED MODULES</h2>
+      <div id="legend" class="legendList"></div>
+    </aside>
+  </main>
+
+  <section id="modulesView" class="modulesView" style="display:none">
+    <div class="modIntro">
+      <h2>MODULE SHAPE EDITOR</h2>
+      <p class="hint">Click cells to draw each module's footprint as it appears on the ship grid. Changes save automatically and feed the optimizer immediately.</p>
+    </div>
+    <div id="moduleCards" class="moduleCards"></div>
+  </section>
+
+  <section id="gridsView" class="modulesView" style="display:none">
+    <div class="modIntro">
+      <h2>SHIP GRID EDITOR</h2>
+      <p class="hint">Click cells to toggle fittable slots for each ship part. A faint margin is shown around each part so you can extend it — empty borders are trimmed on save. Changes save automatically.</p>
+    </div>
+    <div id="partCards" class="moduleCards"></div>
+  </section>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>

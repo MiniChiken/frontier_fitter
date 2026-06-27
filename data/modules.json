@@ -1,0 +1,984 @@
+{
+  "$comment": "Module roster + REAL attributes from in-game ATTRIBUTES tab (captures/attrs/). powergrid_usage 0.1 each; some modules have powergrid_output (Capacitor +150, Power Generator +15) that ADDS to the ship grid budget. Shapes user-edited via UI.",
+  "categories": [
+    "Propulsion",
+    "Command & Communication",
+    "Weapons",
+    "Engineering",
+    "Storage & Crafting"
+  ],
+  "modules": [
+    {
+      "id": "leap",
+      "name": "Leap",
+      "category": "Propulsion",
+      "shape": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": false,
+      "stats": {
+        "volume_m3": 52,
+        "mass_kg": 60000,
+        "activation_cost_gj": 40.0,
+        "duration_s": 10.0
+      }
+    },
+    {
+      "id": "propulsion-engine",
+      "name": "Propulsion Engine",
+      "category": "Propulsion",
+      "shape": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": true,
+      "unlocks_children": [
+        {
+          "child_id": "external-thruster",
+          "count": 6
+        }
+      ],
+      "stats": {
+        "volume_m3": 208,
+        "mass_kg": 60000,
+        "warp_fuel_multiplier": -0.55
+      }
+    },
+    {
+      "id": "external-thruster",
+      "name": "External Thruster",
+      "category": "Propulsion",
+      "is_child": true,
+      "occupies_grid": false,
+      "powergrid_usage_mw": 0,
+      "stats": {}
+    },
+    {
+      "id": "command-pod",
+      "name": "Command Pod",
+      "category": "Command & Communication",
+      "shape": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": false,
+      "stats": {
+        "volume_m3": 120,
+        "mass_kg": 150000
+      }
+    },
+    {
+      "id": "passive-gravity-scanner",
+      "name": "Passive Gravity Scanner",
+      "category": "Command & Communication",
+      "shape": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": false,
+      "stats": {
+        "volume_m3": 68,
+        "mass_kg": 150000
+      }
+    },
+    {
+      "id": "weapon-receiver",
+      "name": "Weapon Receiver",
+      "category": "Weapons",
+      "shape": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": true,
+      "unlocks_children": [
+        {
+          "child_id": "small-cutting-laser",
+          "count": 1
+        }
+      ],
+      "stats": {
+        "volume_m3": 88,
+        "mass_kg": 150000
+      }
+    },
+    {
+      "id": "small-cutting-laser",
+      "name": "Small Cutting Laser",
+      "category": "Weapons",
+      "is_child": true,
+      "occupies_grid": false,
+      "powergrid_usage_mw": 0,
+      "stats": {
+        "dps": 0
+      }
+    },
+    {
+      "id": "capacitor",
+      "name": "Capacitor",
+      "category": "Engineering",
+      "shape": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": false,
+      "stats": {
+        "capacitor_gj": 100.0,
+        "volume_m3": 8,
+        "powergrid_output_mw": 150.0,
+        "cap_recharge_gj_s": 1.2
+      },
+      "powergrid_output_mw": 150.0
+    },
+    {
+      "id": "fuel-bay",
+      "name": "Fuel Bay",
+      "category": "Engineering",
+      "shape": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": false,
+      "stats": {
+        "fuel_tank_units": 0,
+        "volume_m3": 80,
+        "mass_kg": 150000,
+        "fuel_capacity_m3": 500
+      }
+    },
+    {
+      "id": "hull-repairer",
+      "name": "Hull Repairer",
+      "category": "Engineering",
+      "shape": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": false,
+      "stats": {
+        "hull_rep_per_s": 32.55,
+        "volume_m3": 56,
+        "mass_kg": 1000,
+        "activation_cost_gj": 15.0,
+        "duration_s": 8.0,
+        "hp_repaired": 260.42
+      }
+    },
+    {
+      "id": "power-generator",
+      "name": "Power Generator",
+      "category": "Engineering",
+      "shape": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": false,
+      "stats": {
+        "powergrid_output_mw": 15.0,
+        "volume_m3": 96,
+        "mass_kg": 150000
+      },
+      "powergrid_output_mw": 15.0
+    },
+    {
+      "id": "cargo-container",
+      "name": "Cargo Container",
+      "category": "Storage & Crafting",
+      "shape": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": false,
+      "stats": {
+        "inventory_m3": 0,
+        "volume_m3": 36,
+        "mass_kg": 30000,
+        "cargo_bonus_m3": 36
+      }
+    },
+    {
+      "id": "mini-printer",
+      "name": "Mini Printer",
+      "category": "Storage & Crafting",
+      "shape": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": false,
+      "stats": {
+        "volume_m3": 20,
+        "mass_kg": 150000
+      }
+    },
+    {
+      "id": "material-processor",
+      "name": "Material Processor",
+      "category": "Storage & Crafting",
+      "shape": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": false,
+      "stats": {
+        "volume_m3": 20,
+        "mass_kg": 150000
+      }
+    }
+  ]
+}
