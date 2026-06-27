@@ -316,7 +316,7 @@ const GENERAL_CAPS = { "weapon-receiver": 4, "capacitor": 8, "power-generator": 
   "command-pod": 1, "passive-gravity-scanner": 1, "material-processor": 4,
   "mini-printer": 2, "leap": 1 };
 const ROLE_CAP_OVERRIDES = {
-  cargo: { "cargo-container": "", "fuel-bay": 4 },           // max cargo, reserve some fuel
+  cargo: { "cargo-container": "", "fuel-bay": 2 },           // max cargo, small fuel reserve
   combat: { "mini-printer": 0, "material-processor": 0 },    // no crafting modules on combat
 };
 function capsForRole(role) {

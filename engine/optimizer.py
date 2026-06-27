@@ -47,20 +47,19 @@ ROLE_PROFILES: dict[str, dict[str, float]] = {
         "propulsion-engine": 2.0,
         "command-pod": 1.0,
     },
-    # Hauler: maximize cargo, but reserve some space for fuel. Fuel is valued
-    # slightly higher PER CELL than cargo so the (capped) fuel bays get placed
-    # first; cargo (uncapped) then fills everything else. The fuel cap lives in
-    # ROLE_DEFAULT_CAPS so "some" stays bounded instead of crowding out cargo.
+    # Hauler: cargo is the priority; fuel bays are a small reserve. Cargo is
+    # valued higher per-cell so it fills first; a capped number of fuel bays
+    # slots in around it.
     "cargo": {
-        "cargo-container": 6.0,   # 6 cells -> 1.0 / cell
-        "fuel-bay": 12.0,         # 10 cells -> 1.2 / cell (placed up to its cap)
+        "cargo-container": 10.0,  # 6 cells -> 1.67 / cell (priority)
+        "fuel-bay": 4.0,          # 10 cells -> 0.4 / cell (secondary reserve)
     },
 }
 
 # Optional per-role default module caps, surfaced to the UI so selecting a role
 # loads a sensible loadout. Blank/absent here = unlimited (bounded by space/power).
 ROLE_DEFAULT_CAPS: dict[str, dict[str, int]] = {
-    "cargo": {"fuel-bay": 4},  # "some" fuel; cargo-container intentionally uncapped
+    "cargo": {"fuel-bay": 2},  # small fuel reserve; cargo-container intentionally uncapped
 }
 
 # Guaranteed minimums per role — each fit must include at least one of these,
@@ -68,7 +67,7 @@ ROLE_DEFAULT_CAPS: dict[str, dict[str, int]] = {
 # passive-gravity-scanner, fuel-bay, cargo-container, power-generator.
 ROLE_MINIMUMS: dict[str, dict[str, int]] = {
     "combat":  {"propulsion-engine": 1},
-    "mining":  {"propulsion-engine": 1, "cargo-container": 1},
+    "mining":  {"propulsion-engine": 1, "cargo-container": 1, "weapon-receiver": 1},
     "tank":    {"propulsion-engine": 1, "command-pod": 1},
     "speed":   {"propulsion-engine": 1, "leap": 1, "fuel-bay": 1},
     "explore": {"propulsion-engine": 1, "passive-gravity-scanner": 1},
