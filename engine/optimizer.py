@@ -81,6 +81,7 @@ GLOBAL_CAPS: dict[str, int] = {
     "hull-repairer": 2,
     "passive-gravity-scanner": 1,
     "command-pod": 1,
+    "weapon-receiver": 1,
 }
 
 # Modules guaranteed on EVERY fit regardless of role.
