@@ -86,6 +86,7 @@ GLOBAL_CAPS: dict[str, int] = {
 # Modules guaranteed on EVERY fit regardless of role.
 GLOBAL_MINIMUMS: dict[str, int] = {
     "passive-gravity-scanner": 1,
+    "weapon-receiver": 1,
 }
 
 # Modules a given role must never place (value forced to 0).
