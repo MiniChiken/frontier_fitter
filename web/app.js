@@ -311,7 +311,7 @@ function renderRoles() {
 }
 
 // General cap presets, plus per-role overrides ("" = unlimited).
-const GENERAL_CAPS = { "weapon-receiver": 1, "capacitor": 8, "power-generator": 1,
+const GENERAL_CAPS = { "weapon-receiver": 1, "repeater": 1, "capacitor": 8, "power-generator": 1,
   "hull-repairer": 2, "propulsion-engine": 1, "fuel-bay": 2, "cargo-container": 6,
   "command-pod": 1, "passive-gravity-scanner": 1, "material-processor": 4,
   "mini-printer": 2, "leap": 1 };

@@ -511,6 +511,22 @@
       }
     },
     {
+      "id": "repeater",
+      "name": "Repeater",
+      "category": "Weapons",
+      "shape": [[0,0],[1,0],[1,1]],
+      "shape_confidence": "user",
+      "rotations_allowed": true,
+      "powergrid_usage_mw": 0.1,
+      "is_parent": false,
+      "is_child": false,
+      "occupies_grid": true,
+      "stats": {
+        "volume_m3": 35,
+        "mass_kg": 50000
+      }
+    },
+    {
       "id": "capacitor",
       "name": "Capacitor",
       "category": "Engineering",
